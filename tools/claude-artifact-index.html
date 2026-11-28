@@ -876,6 +876,12 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
   #acts:empty{display:none}
   .wrap:has(.trainer){padding-bottom:96px!important}
 }
+
+/* openings priority list */
+.frank{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-right:8px;border-radius:99px;background:var(--acc,#4b7399);color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.fside{font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:99px;border:1px solid var(--hair,rgba(255,255,255,.12))}
+.fside.w{background:#eae9d2;color:#1b2430;border-color:transparent}
+.fside.b{background:#1b2430;color:#eae9d2}
 </style>
 </head>
 <body>
@@ -2453,24 +2459,31 @@ import { Chess } from './chess.js';
     const pd = devDue(); $('punishbtn').innerHTML = `Punish their mistakes${pd ? ` <span class="cnt">${pd}</span>` : ''}`;
     $('opsum').innerHTML = `<b>${learned}</b><span>of ${O.length} lines learned</span><div class="opbar"><i style="width:${Math.round(100 * learned / Math.max(1, O.length))}%"></i></div>`;
     const fams = famsOf();
-    const TIERS = [['common', 'The openings you will meet most', 'Your repertoire against the openings that come up most at your level, plus the ones worth knowing. Most-faced first.'],
-                   ['rare', 'Rare openings', "Ones you've met, or might, but shouldn't see often. Mostly traps and gambits: learn the refutation once."]];
-    const GROUPS = [['w', 'As White'], ['be4', 'As Black against 1.e4'], ['bd4', 'As Black against 1.d4 and others']];
+    // One list in priority order, White and Black together. Priority = how common the opening is at your level
+    // (a judgment call, 1-10) + 2 points for every time you've faced it in your games. Fully learned openings drop to the end.
+    const BASE = { 'italian-w': 10, 'italian-b': 10, 'london-b': 8, 'sicilian-w': 8, 'scandi-w': 7, 'french-w': 6, 'caro-w': 6, 'qgd-b': 6,
+      'fourk-b': 5, 'ruy-b': 5, 'scotch-b': 5, 'vienna-b': 5, 'philidor-w': 4, 'kg-b': 4, 'colle-b': 4, 'queen-b': 4, 'petrov-w': 3, 'reti-b': 3,
+      'english-b': 3, 'pirc-w': 3, 'center-b': 5, 'alekhine-w': 2, 'bishops-b': 2, 'jobava-b': 2, 'bird-b': 2, 'odd-first-w': 2,
+      'ponziani-b': 1, 'bdg-b': 1, 'levitsky-b': 1, 'odd-e5-w': 1 };
     const pips = (n) => `<i class="pips">${[0, 1, 2].map((k) => `<em class="${k < n ? 'on' : ''}"></em>`).join('')}</i>`;
-    $('opgroups').innerHTML = TIERS.map(([tier, title, sub]) => {
-      const inner = GROUPS.map(([g, gname]) => {
-        const fs = fams.filter((f) => f.tier === tier && f.group === g).map((f, k) => [f, k]).sort((a, b) => (b[0].faced - a[0].faced) || a[1] - b[1]).map((x) => x[0]);
-        if (!fs.length) return '';
-        return `<div class="fgroup"><h4>${esc(gname)}</h4><div class="fgrid">${fs.map((f) => {
+    const prio = (f) => (BASE[f.id] ?? (f.tier === 'rare' ? 1 : 3)) + 2 * (f.faced || 0);
+    const famDone = (f) => f.lines.every((l) => clean(l) >= 3);
+    const ranked = fams.map((f, k) => [f, k]).sort((a, b) => (famDone(a[0]) - famDone(b[0])) || (prio(b[0]) - prio(a[0])) || (a[1] - b[1])).map((x) => x[0]);
+    const todo = ranked.filter((f) => !famDone(f)), doneF = ranked.filter(famDone);
+    const BANDS = [['Learn first', 'The openings that decide the most of your games: the most common at your level, and the ones you keep facing.', todo.slice(0, 8)],
+                   ['Next', 'Common enough to meet every few days.', todo.slice(8, 18)],
+                   ['Later', 'Rare or offbeat: learn the refutation once and move on.', todo.slice(18)],
+                   ['Learned', 'Every line played cleanly 3 times. Practice these now and then to keep them.', doneF]];
+    let rank = 0;
+    const cardOf = (f) => {
           const done = f.lines.filter((l) => clean(l) >= 3).length, traps = famDevs(f).length;
           const rows = f.lines.map((l) => { const n = clean(l); return `<button class="lrow${n >= 3 ? ' done' : ''}" type="button" data-p="open" data-a="${esc(l.id)}"><span class="lname">${l.main ? '<em class="tagmain">Main</em>' : ''}${esc(((t) => t.charAt(0).toUpperCase() + t.slice(1))(l.name.replace(/^[^:]*:\s*/, '') || l.name))}</span>${pips(n)}</button>`; }).join('');
-          return `<div class="fcard">${miniBoard(f.lines[0])}<div class="fbody"><b class="fname">${esc(f.name)}</b><span class="fmeta">${f.faced ? `<span class="lfaced">Faced ${f.faced}×</span>` : ''}<span>${done}/${f.lines.length} learned</span>${traps ? `<span class="ltrap">${traps} trap${traps > 1 ? 's' : ''}</span>` : ''}</span>
+          return `<div class="fcard">${miniBoard(f.lines[0])}<div class="fbody"><b class="fname">${f.done ? '' : `<span class="frank">${f.rank}</span>`}${esc(f.name)}</b><span class="fmeta"><span class="fside ${f.side === 'w' ? 'w' : 'b'}">${f.side === 'w' ? 'White' : 'Black'}</span>${f.faced ? `<span class="lfaced">Faced ${f.faced}×</span>` : ''}<span>${done}/${f.lines.length} learned</span>${traps ? `<span class="ltrap">${traps} trap${traps > 1 ? 's' : ''}</span>` : ''}</span>
             <div class="facts"><button class="btn sm" type="button" data-p="openfam" data-a="${esc(f.id)}">Practice ${f.lines.length > 1 ? 'all' : ''}</button>${traps ? `<button class="btn sm punish" type="button" data-p="punishfam" data-a="${esc(f.id)}">Punish</button>` : ''}</div></div>
             <div class="lrows">${rows}</div></div>`;
-        }).join('')}</div></div>`;
-      }).join('');
-      return `<div class="sect tier"><h3>${esc(title)}</h3><p class="small">${esc(sub)}</p>${inner}</div>`;
-    }).join('');
+        };
+    $('opgroups').innerHTML = BANDS.filter((b) => b[2].length).map(([title, sub, fs]) =>
+      `<div class="sect tier"><h3>${esc(title)}</h3><p class="small">${esc(sub)}</p><div class="fgrid">${fs.map((f) => { f.done = title === 'Learned'; if (!f.done) f.rank = ++rank; return cardOf(f); }).join('')}</div></div>`).join('');
   }
   function renderWall() {
     mode = null; show('positions');
