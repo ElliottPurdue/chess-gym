@@ -881,6 +881,16 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
 .fside{font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:99px;border:1px solid var(--hair,rgba(255,255,255,.12))}
 .fside.w{background:#eae9d2;color:#1b2430;border-color:transparent}
 .fside.b{background:#1b2430;color:#eae9d2}
+
+/* surprise-mistakes switch on the Openings page */
+.optoggle{display:flex;align-items:center;gap:12px;margin:14px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.optoggle input{position:absolute;opacity:0;width:1px;height:1px}
+.optoggle .small{display:block;margin-top:2px}
+.sw-track{flex:none;width:46px;height:28px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;transition:background .15s}
+.sw-thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.optoggle input:checked+.sw-track{background:#e0913a}
+.optoggle input:checked+.sw-track .sw-thumb{transform:translateX(18px)}
+.optoggle input:focus-visible+.sw-track{outline:2px solid var(--acc,#6ea8dc);outline-offset:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-180.png">
@@ -1010,7 +1020,7 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
     <div class="opsum" id="opsum"></div>
   </div>
   <div class="opquick"><button class="btn main" type="button" data-p="openside" data-a="b">Practice as Black</button><button class="btn" type="button" data-p="openside" data-a="w">Practice as White</button><button class="btn punish" type="button" data-p="punish" id="punishbtn">Punish their mistakes</button></div>
-  <p class="small optip">About one run in three, your opponent leaves the book with a real mistake: find the move that punishes it. Lines you meet most in your games are listed first.</p>
+  <label class="optoggle"><input type="checkbox" id="surprise-tg"><span class="sw-track"><span class="sw-thumb"></span></span><span><b>Surprise mistakes</b><span class="small" id="surprise-sub"></span></span></label>
   <div id="opgroups"></div>
 </section>
 <section class="wrap" id="v-positions" hidden>
@@ -1850,7 +1860,7 @@ import { Chess } from './chess.js';
     $('kind').textContent = `Opening trainer · you play ${line.side === 'w' ? 'White' : 'Black'}`;
     $('prompt').textContent = line.name; $('ctx').textContent = line.idea;
     let i = 0, errs = 0;
-    const devs = devByLine[line.id] || [], surprise = devs.length && Math.random() < 0.35 ? pickDev(devs) : null;
+    const devs = devByLine[line.id] || [], surprise = st.surprise !== false && devs.length && Math.random() < 0.35 ? pickDev(devs) : null;
     const g0 = game;
     const mine = (k) => (k % 2 === 0) === (line.side === 'w');
     const advance = () => {
@@ -2462,6 +2472,8 @@ import { Chess } from './chess.js';
     mode = null; show('openings');
     const clean = (l) => Math.min(3, (st.lines[l.id] && st.lines[l.id].clean) || 0);
     const learned = O.filter((l) => clean(l) >= 3).length;
+    $('surprise-tg').checked = st.surprise !== false;
+    $('surprise-sub').textContent = st.surprise !== false ? 'On: about one run in three, they leave the book with a real mistake and you find the punishment.' : 'Off: every run follows the book line to the end.';
     const pd = devDue(); $('punishbtn').innerHTML = `Punish their mistakes${pd ? ` <span class="cnt">${pd}</span>` : ''}`;
     $('opsum').innerHTML = `<b>${learned}</b><span>of ${O.length} lines learned</span><div class="opbar"><i style="width:${Math.round(100 * learned / Math.max(1, O.length))}%"></i></div>`;
     const fams = famsOf();
@@ -2510,6 +2522,7 @@ import { Chess } from './chess.js';
     if (location.hash !== '#drill') history.pushState(null, '', '#drill');
     practice(b.dataset.p, b.dataset.a || null);
   });
+  document.addEventListener('change', (e) => { if (e.target.id === 'surprise-tg') { st.surprise = e.target.checked; save(); renderOpenings(); } });
   function renderGist() {
     const cfg = gistCfg(), box = $('gistcard'); if (!box) return;
     box.innerHTML = cfg && cfg.id
