@@ -2027,9 +2027,9 @@ import { Chess } from './chess.js';
     reset(); game = new Chess(x.fen); flip = game.turn() === 'b'; locked = false; drawBoard();
     const g0 = game, side = game.turn() === 'w' ? 'White' : 'Black', isMate = x.id.startsWith('pat-');
     $('kind').textContent = isMate ? 'Mate patterns' : `Endgame essentials · ${x.group}`;
-    $('prompt').textContent = isMate ? (x.mate ? `${x.name}: ${side} mates in ${x.mate}` : `${x.name}: ${side} to move`) : `${x.name}: ${side} to move`;
+    $('prompt').textContent = isMate ? (x.mate ? `${x.name}: ${side} mates in ${x.mate}` : `${x.name}: ${side} to move`) : `${x.name}: ${side} to move${x.tag ? ` (${x.tag})` : ''}`;
     $('ctx').innerHTML = isMate ? 'Find the pattern. The idea is explained once you solve it.' : esc(x.why);
-    let k = 0, tries = 0, hinted = false, over = false;
+    let k = 0, tries = 0, hinted = false, over = false, alts = 0;
     const finish = (good, extra) => {
       over = true; locked = true;
       const clean = good && tries === 0 && !hinted, c = grade(x.id, clean, good);
@@ -2041,15 +2041,24 @@ import { Chess } from './chess.js';
     };
     const afterMine = (uci) => {
       const step = x.steps[k];
-      if (game.isCheckmate() || k === x.steps.length - 1) return finish(true);
-      if (uci.slice(0, 4) !== step.play.slice(0, 4) || !step.reply) return finish(true, '<p>Your move works too.</p>');
+      if (game.isCheckmate() || k === x.steps.length - 1 || !step.reply) return finish(true);
       k++; locked = true;
       setTimeout(() => { if (game !== g0) return; try { playUci(step.reply); } catch (e) { return finish(true); } locked = false; }, 450);
     };
     onUserMove = (uci, m) => {
       if (over) return;
       const step = x.steps[k];
-      if (step.acc.some((a) => a.slice(0, 4) === uci.slice(0, 4)) || game.isCheckmate()) { hideRes(); return afterMine(uci); }
+      if (uci.slice(0, 4) === step.play.slice(0, 4) || game.isCheckmate()) { hideRes(); return afterMine(uci); }
+      if (step.acc.some((a) => a.slice(0, 4) === uci.slice(0, 4))) {
+        // a sound move, just not the one this line teaches: no penalty, ask for the textbook move
+        alts++; locked = true; mark('ok', [m.to]);
+        const show = alts >= 2;
+        showRes('good', x.goal === 'draw' ? 'That holds too' : 'That still wins',
+          `<p>Good move, but this line follows the textbook technique. ${show ? 'Here it is (the arrow).' : 'Which move does the plan above call for?'}</p>`);
+        setTimeout(() => { if (game !== g0) return; game.undo(); drawPieces(); mark('ok', []); locked = false; if (show) { arrows = [[step.play.slice(0, 2), step.play.slice(2, 4)]]; drawArrows(); } }, 1100);
+        return;
+      }
+      alts = 0;
       tries++; shake(); mark('bad', [m.to]); locked = true;
       showRes('bad', 'Not this one', isMate ? '<p>Checks first. Which squares can their king still reach?</p>' : `<p>${x.goal === 'draw' ? "That one loses. Stick to the defence's rule." : 'That lets the win slip. Think about the plan above.'}</p>`);
       setTimeout(() => { if (game !== g0) return; game.undo(); drawPieces(); mark('bad', []); locked = false; }, 750);
@@ -2301,7 +2310,8 @@ import { Chess } from './chess.js';
   }
 
   const kpkList = (side) => SD.endings.filter((e) => e.id.startsWith('kpk') && (!side || e.side === side));
-  const rookList = () => SD.endings.filter((e) => e.group === 'Rook endings');
+  const rookList = (pre) => SD.endings.filter((e) => e.group === 'Rook endings' && (!pre || e.id === pre || e.id.startsWith(pre + '-')));
+  const rookArg = (x) => x.id.startsWith('st-lucena') ? 'rook-luc' : x.id.startsWith('st-philidor') ? 'rook-phil' : 'rook';
   // ---------- views ----------
   let mode = null;
   function show(view) {
@@ -2412,7 +2422,7 @@ import { Chess } from './chess.js';
   }
   function practice(kind, arg) {
     mode = { session: false, kind, arg }; show('train'); $('stepbar').innerHTML = '';
-    actHandlers.next = () => practice(kind, kind === 'open' || kind === 'own' || kind === 'pat' ? null : kind === 'ending' && arg && !['kpk', 'kpkw', 'kpkb', 'rook'].includes(arg) ? ((x) => x ? (x.steps ? 'rook' : 'kpk' + x.side) : null)(SD.endings.find((e) => e.id === arg)) : arg);
+    actHandlers.next = () => practice(kind, kind === 'open' || kind === 'own' || kind === 'pat' ? null : kind === 'ending' && arg && !['kpk', 'kpkw', 'kpkb', 'rook', 'rook-luc', 'rook-phil'].includes(arg) ? ((x) => x ? (x.steps ? rookArg(x) : 'kpk' + x.side) : null)(SD.endings.find((e) => e.id === arg)) : arg);
     if (kind === 'coords') runCoords(null, arg || undefined);
     else if (kind === 'theme') runThemed([arg], null);
     else if (kind === 'weak') {
@@ -2429,7 +2439,7 @@ import { Chess } from './chess.js';
     else if (kind === 'safe') runSafe(pickSR(DR.safe), null);
     else if (kind === 'threat') runThreat(pickSR(DR.threat), null);
     else if (kind === 'pat') runStudy(SD.mates.find((x) => x.id === arg) || pickSR(SD.mates), null);
-    else if (kind === 'ending') { const x = SD.endings.find((e) => e.id === arg); runEnding(x || pickSR(arg === 'rook' ? rookList() : kpkList(arg === 'kpkw' ? 'w' : arg === 'kpkb' ? 'b' : null)), null); }
+    else if (kind === 'ending') { const x = SD.endings.find((e) => e.id === arg); runEnding(x || pickSR(arg === 'rook' ? rookList() : arg === 'rook-luc' ? rookList('st-lucena') : arg === 'rook-phil' ? rookList('st-philidor') : kpkList(arg === 'kpkw' ? 'w' : arg === 'kpkb' ? 'b' : null)), null); }
     else if (kind === 'wood') runWood();
     else if (kind === 'colors') runColors(null);
     else if (kind === 'knight') runKnight(null);
@@ -2482,7 +2492,8 @@ import { Chess } from './chess.js';
     const kw = kpkList('w'), kb = kpkList('b');
     $('essentials').innerHTML = opt('ending', 'kpkw', 'Pawn endings: win it', `${kw.length} positions where only one move wins. Play it out against perfect defence. ${mast(kw)} mastered.`)
       + opt('ending', 'kpkb', 'Pawn endings: hold it', `${kb.length} positions where only one move draws, including pawn races. ${mast(kb)} mastered.`)
-      + rookList().map((x) => opt('ending', x.id, x.name, x.goal === 'draw' ? 'The defence every rook ending player needs.' : 'The most important winning rook ending.')).join('');
+      + ((l) => opt('ending', 'rook-luc', 'Lucena: build a bridge', `The most important winning rook ending. ${l.length} positions on different files${l.some((e) => e.side === 'b') ? ', some as Black' : ''}. ${mast(l)} mastered.`))(rookList('st-lucena'))
+      + ((l) => opt('ending', 'rook-phil', 'Philidor: hold the draw', `The defence every rook ending player needs. ${l.length} positions${l.some((e) => e.side === 'w') ? ', some as White' : ''}. ${mast(l)} mastered.`))(rookList('st-philidor'));
     $('visionlist').innerHTML = opt('coords', '', 'Coordinates sprint', `30 seconds. Best: ${st.coordsBest.w || 0} as White, ${st.coordsBest.b || 0} as Black.`)
       + opt('colors', '', 'Light or dark?', `Name the square colour without looking. Best: ${st.coordsBest.col || 0}.`)
       + opt('knight', '', 'Knight routes', 'Hop a knight to a square in the fewest moves. Great for spotting forks.');
