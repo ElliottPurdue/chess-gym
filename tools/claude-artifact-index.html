@@ -893,6 +893,20 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
 .optoggle input:checked+.sw-track{background:#e0913a}
 .optoggle input:checked+.sw-track .sw-thumb{transform:translateX(18px)}
 .optoggle input:focus-visible+.sw-track{outline:2px solid var(--acc,#6ea8dc);outline-offset:2px}
+
+/* block timer in the top bar */
+#tmr{width:auto;min-width:38px;padding:0 10px;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-variant-numeric:tabular-nums}
+#tmr svg{flex:none}
+#tmr.run{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+#tmr.done{background:#ffd34d;color:#1b1406}
+.tpop{position:fixed;z-index:80;width:248px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tpop b{display:block;margin-bottom:8px}
+.tpop .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tpop button{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px inherit;cursor:pointer}
+.tpop button.on{border-color:var(--acc);color:var(--acc)}
+.tpop button:disabled{opacity:.4;cursor:default}
+.tpop .trow{display:flex;gap:6px;margin-top:8px}.tpop .trow button{flex:1}
+.tpop p{margin:8px 0 0;font-size:12.5px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -909,6 +923,7 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
     <div class="stat" title="Puzzles solved today" role="button" tabindex="0" data-sheet="today"><svg class="ring" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="6"/><circle id="ringarc" cx="21" cy="21" r="17" fill="none" stroke="#7fe0a5" stroke-width="6" stroke-linecap="round" transform="rotate(-90 21 21)" stroke-dasharray="106.8" stroke-dashoffset="106.8" style="transition:stroke-dashoffset .5s"/></svg><div><div class="num" id="today">0</div><div class="lab">puzzles today</div></div></div>
     </div>
     <span class="syncst" id="sync" hidden title="Progress sync between your devices"></span>
+    <button class="iconbtn" id="tmr" aria-label="Timer" title="Block timer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmrt" hidden></span></button>
     <button class="iconbtn" id="snd" aria-label="Sound" title="Sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndw" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
   </div>
 </header>
@@ -2587,6 +2602,41 @@ import { Chess } from './chess.js';
     $('mv-msg').textContent = `Added. XP ${before.xp} → ${st.xp}, positions in your review deck ${before.cards} → ${Object.keys(st.cards).length}, day streak ${streak()}.` + (cloudRef ? ' Syncing to your other devices.' : '');
     try { route(); } catch (e) {}
   });
+  // ---------- block timer (its own key, so the gym-v1 save format is untouched) ----------
+  let TM = (() => { try { return JSON.parse(localStorage.getItem('gym-timer')) || null; } catch (e) { return null; } })() || { len: 20, acc: 0, start: 0, done: false };
+  const tmSave = () => { try { localStorage.setItem('gym-timer', JSON.stringify(TM)); } catch (e) {} };
+  const tmLeft = () => TM.len * 60e3 - (TM.acc + (TM.start ? Date.now() - TM.start : 0));
+  const tmFmt = (ms) => { const x = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; };
+  function tmDraw() {
+    if (TM.start && tmLeft() <= 0) { TM.acc = TM.len * 60e3; TM.start = 0; TM.done = true; tmSave(); tone([[784, 0.3, 0.1], [988, 0.3, 0.1], [1319, 0.7, 0.1], [1319, 0.7, 0.06]]); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+    const b = $('tmr'), t = $('tmrt'); b.classList.toggle('run', !!TM.start); b.classList.toggle('done', TM.done);
+    const show = TM.start || TM.done || TM.acc; t.hidden = !show; t.textContent = TM.done ? 'Done' : tmFmt(tmLeft());
+    b.title = TM.done ? `${TM.len} minutes done` : TM.start ? 'Block timer running' : TM.acc ? 'Block timer paused' : 'Block timer';
+    const pop = document.querySelector('.tpop'); if (pop) tmPopFill(pop);
+  }
+  function tmPopFill(pop) {
+    const state = TM.done ? `${TM.len} minutes done. Finish what you're on, then take your break.` : TM.start ? `${tmFmt(tmLeft())} left of ${TM.len} min.` : TM.acc ? `Paused at ${tmFmt(tmLeft())}.` : 'Pick a length to start.';
+    pop.innerHTML = `<b>Block timer</b><div class="tgrid">${[10, 15, 20, 25, 30, 40, 45, 60].map((m) => `<button data-m="${m}" class="${TM.len === m && (TM.start || TM.acc || TM.done) ? 'on' : ''}">${m}</button>`).join('')}</div>
+      <div class="trow"><button data-a="pause" ${TM.start || (TM.acc && !TM.done) ? '' : 'disabled'}>${TM.start ? 'Pause' : 'Resume'}</button><button data-a="reset">Reset</button></div><p>${esc(state)}</p>`;
+  }
+  function tmPop(open) {
+    let pop = document.querySelector('.tpop');
+    if (pop && open !== true) { pop.remove(); return; }
+    if (!pop) { pop = document.createElement('div'); pop.className = 'tpop'; document.body.appendChild(pop); }
+    const r = $('tmr').getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(window.innerWidth - 256, r.right - 248)) + 'px';
+    if (r.bottom + 220 > window.innerHeight) { pop.style.top = ''; pop.style.bottom = (window.innerHeight - r.top + 8) + 'px'; }
+    tmPopFill(pop);
+  }
+  $('tmr').addEventListener('click', (e) => { e.stopPropagation(); if (TM.done) { TM = { len: TM.len, acc: 0, start: 0, done: false }; tmSave(); tmDraw(); } tmPop(); });
+  document.addEventListener('click', (e) => {
+    const pop = document.querySelector('.tpop'); if (!pop) return;
+    if (!pop.contains(e.target)) { pop.remove(); return; }
+    const m = e.target.closest('[data-m]'), a = e.target.closest('[data-a]');
+    if (m) { TM = { len: +m.dataset.m, acc: 0, start: Date.now(), done: false }; tmSave(); tmDraw(); pop.remove(); }
+    else if (a && a.dataset.a === 'pause') { if (TM.start) { TM.acc += Date.now() - TM.start; TM.start = 0; } else TM.start = Date.now(); tmSave(); tmDraw(); }
+    else if (a && a.dataset.a === 'reset') { TM = { len: TM.len, acc: 0, start: 0, done: false }; tmSave(); tmDraw(); }
+  });
+  setInterval(tmDraw, 500); tmDraw();
   $('snd').addEventListener('click', () => { st.sound = !st.sound; save(); stats(); if (st.sound) sMove(); });
   document.addEventListener('keydown', (e) => {
     if ($('v-train').hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
