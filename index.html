@@ -601,6 +601,7 @@ a.chip:hover{background:var(--acctint);border-color:transparent}
 .grip::after{width:8px;height:8px;border-width:1.5px;border-color:var(--ink);margin:-3px 0 0 -3px}
 .boardwrap:hover .grip,.grip:hover{opacity:1}
 .grip:hover{background:var(--accfill)}
+#bw.viewing{outline:2px solid rgba(255,211,77,.5);outline-offset:3px}
 .boardhint{font-size:12.5px!important;line-height:1.5;color:var(--faint)!important;max-width:60ch;margin:14px auto 0!important;text-wrap:balance}
 
 #panel{padding:22px;border-radius:var(--r-xl);box-shadow:var(--sh-2)}
@@ -986,7 +987,6 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
     <div>
       <div class="stepbar" id="stepbar"></div>
       <div class="boardwrap" id="bw"><div class="board" id="board"></div><div class="pieces" id="pieces"></div><svg class="arrows" viewBox="0 0 8 8" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(255,170,0,.8)"/></marker></defs><g id="arrowg"></g></svg><div class="target" id="target" hidden><b id="targetsq"></b></div><div class="grip" id="grip" title="Drag to resize the board (double-click to reset)"></div></div>
-      <p class="small boardhint" style="text-align:center;margin:8px 0 0">Right-click a square to mark it red, right-drag to draw an arrow, left-click to clear. Right-click while dragging a piece cancels the move. Drag the corner to resize the board.</p>
     </div>
     <div class="card" id="panel">
       <div class="kind" id="kind"></div>
@@ -1331,6 +1331,7 @@ import { Chess } from './chess.js';
   // ---------- board ----------
   const files = 'abcdefgh';
   let game = null, flip = false, pcs = {}, sel = null, locked = true, onUserMove = null, onSquareClick = null;
+  let viewPly = null, startLast = []; // viewPly: null = live position, else how many of this board's moves are shown
   const xy = (sq) => { const f = files.indexOf(sq[0]), r = +sq[1] - 1; return flip ? [7 - f, r] : [f, 7 - r]; };
   const sqAt = (x, y) => flip ? files[7 - x] + (y + 1) : files[x] + (8 - y);
   function drawBoard(showPieces = true) {
@@ -1339,18 +1340,21 @@ import { Chess } from './chess.js';
       const s = sqAt(x, y);
       h += `<div class="sq ${(x + y) % 2 === 0 ? 'l' : 'd'}" data-sq="${s}">${y === 7 ? `<span class="coord f">${s[0]}</span>` : ''}${x === 0 ? `<span class="coord r">${s[1]}</span>` : ''}</div>`;
     }
-    $('board').innerHTML = h; clearMarks();
-    $('pieces').innerHTML = ''; pcs = {};
+    $('board').innerHTML = h; clearMarks(); startLast = [];
+    $('pieces').innerHTML = ''; pcs = {}; viewPly = null; $('bw').classList.remove('viewing');
     if (showPieces && game) drawPieces();
   }
   const place = (el, sq) => { const [x, y] = xy(sq); el.style.transform = `translate(${x * 100}%,${y * 100}%)`; };
-  function drawPieces() {
+  // drawPieces() shows the live game; drawPieces(g) shows an earlier position while stepping through the moves
+  function drawPieces(g) {
+    if (!g) { g = game; viewPly = null; $('bw').classList.remove('viewing'); }
     const box = $('pieces'); box.innerHTML = ''; pcs = {};
-    for (const row of game.board()) for (const p of row) if (p) {
+    for (const row of g.board()) for (const p of row) if (p) {
       const el = document.createElement('div'); el.className = `pc ${p.color}${p.type}`; place(el, p.square); box.appendChild(el); pcs[p.square] = el;
     }
   }
   function mark(cls, sqs) {
+    if (cls === 'last' && game && viewPly === null && !game.history().length) startLast = sqs;
     document.querySelectorAll('.sq.' + cls).forEach((e) => e.classList.remove(cls));
     for (const s of sqs) document.querySelector(`.sq[data-sq="${s}"]`)?.classList.add(cls);
   }
@@ -1360,6 +1364,7 @@ import { Chess } from './chess.js';
     for (const m of game.moves({ square: from, verbose: true })) document.querySelector(`.sq[data-sq="${m.to}"]`)?.insertAdjacentHTML('beforeend', m.captured ? '<i class="cap"></i>' : '<i class="dot"></i>');
   }
   function animMove(m) {
+    if (viewPly !== null) { drawPieces(); mark('last', [m.from, m.to]); sPiece(m); return; } // a move arrived while looking back: jump to the live position
     const el = pcs[m.from];
     const capSq = m.flags.includes('e') ? m.to[0] + m.from[1] : m.to;
     if (m.captured && pcs[capSq]) { const c = pcs[capSq]; c.classList.add('gone'); setTimeout(() => c.remove(), 160); delete pcs[capSq]; }
@@ -1425,6 +1430,7 @@ import { Chess } from './chess.js';
     const s = sqFromPoint(ev.clientX, ev.clientY); if (!s) return;
     if (ev.button === 2) { if (cancelDrag()) return; ignoreRight = false; rstart = s; ev.preventDefault(); return; }
     if (ev.button !== 0) return;
+    if (viewPly !== null) { showPly(Infinity); return; }
     clearMarks();
     if (onSquareClick) { onSquareClick(s); return; }
     if (locked || !game) return;
@@ -1467,6 +1473,20 @@ import { Chess } from './chess.js';
   $('grip').addEventListener('pointermove', (e) => { if (!rs) return; const d = Math.max(e.clientX - rs.x, e.clientY - rs.y); st.boardSize = Math.round(Math.max(280, Math.min(maxBoard(), rs.w + d))); applySize(); });
   $('grip').addEventListener('pointerup', (e) => { e.stopPropagation(); if (rs) { rs = null; save(); } });
   $('grip').addEventListener('dblclick', (e) => { e.stopPropagation(); st.boardSize = null; applySize(); save(); });
+
+  // Left/right arrow keys step back and forth through the moves played on this board. Clicking the board while
+  // looking back returns to the live position (no move is made), like Chess.com.
+  function showPly(n) {
+    const h = game ? game.history({ verbose: true }) : [];
+    if (!h.length) return;
+    n = Math.max(0, Math.min(h.length, n));
+    if (n === (viewPly ?? h.length)) return;
+    cancelDrag(); sel = null; mark('sel', []); dots(null);
+    if (n === h.length) drawPieces();
+    else { drawPieces(new Chess(n ? h[n - 1].after : h[0].before)); viewPly = n; $('bw').classList.add('viewing'); }
+    mark('last', n ? [h[n - 1].from, h[n - 1].to] : startLast);
+    sTick();
+  }
 
   function tryMove(from, to) {
     const legal = game.moves({ square: from, verbose: true }).filter((m) => m.to === to);
@@ -2578,6 +2598,9 @@ import { Chess } from './chess.js';
     if ($('v-train').hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (e.key === 'n' || (e.key === 'Enter' && $('res').classList.contains('show'))) actHandlers.next && actHandlers.next();
     if (e.key === 'h') actHandlers.hint && actHandlers.hint();
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && game && game.history().length) {
+      e.preventDefault(); showPly((viewPly ?? game.history().length) + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
   });
 
   function route() {
