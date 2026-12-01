@@ -79,7 +79,7 @@
    "id": "open",
    "t": "Openings",
    "mins": "40 min",
-   "d": "The two holes from yesterday's games, then the Danish, then Punish-it.",
+   "d": "The two holes from yesterday's games, then the Danish, then your own positions: real mistakes opponents at your level made against you.",
    "list": [
     "As White: 1.e4 e5 2.Nf3 d6 3.d4 Qf6 4.dxe5 dxe5 5.Bc4 Qc6? 6.Bxf7+! Kxf7 7.Ne5+ forks king and queen.",
     "As Black: 1.e4 e5 2.Nf3 Nc6 3.a3 d5 4.Bb5 dxe4 5.Bxc6+ bxc6 6.Nxe5? Qg5! hits the knight and g2."
@@ -99,8 +99,8 @@
      "a": "danish"
     },
     {
-     "label": "Punish-it",
-     "p": "punish"
+     "label": "Your positions",
+     "p": "own"
     }
    ],
    "at": "3:30"
