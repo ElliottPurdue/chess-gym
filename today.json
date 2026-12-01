@@ -103,7 +103,7 @@
      "p": "own"
     }
    ],
-   "at": "3:30"
+   "at": "done"
   },
   {
    "id": "b3",
@@ -116,12 +116,16 @@
    "id": "silman",
    "t": "Rook endings, then Silman",
    "mins": "40 min",
-   "d": "A short Philidor explainer video first, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
+   "d": "GM Alex Ipatov's Philidor video first, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
    "at": "4:20",
    "acts": [
     {
      "label": "Philidor video",
-     "url": "https://www.youtube.com/results?search_query=philidor+position+rook+endgame+explained"
+     "url": "https://www.youtube.com/watch?v=FXxgPK5AceU"
+    },
+    {
+     "label": "Naroditsky's article",
+     "url": "https://www.chess.com/article/view/the-two-rook-endings-you-must-know"
     },
     {
      "label": "Philidor",
