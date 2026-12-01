@@ -21,7 +21,7 @@ sw_reg='<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||
 rest=rest.rstrip('\n'); assert rest.endswith('</html>')
 rest=rest[:-len('</body>\n</html>')] + sw_reg + '</body>\n</html>\n' if rest.endswith('</body>\n</html>') else rest
 open(OUT+'/index.html','w').write(rest)
-files=['chess.js','pieces.css','puzzles.json','themes.json','themes2.json','openings.json','deviations.json','drills.json','study.json','favicon.png']
+files=['chess.js','pieces.css','puzzles.json','themes.json','themes2.json','openings.json','deviations.json','drills.json','study.json','favicon.png','today.json']
 for f in files: shutil.copy(W+'/'+f, OUT+'/'+f)
 # full-bleed square icons (iOS rounds the corners itself; transparent corners show up as a black border)
 for n in (180,192,512): shutil.copy(f'/home/claude/pwa/ios-{n}.png', f'{OUT}/icons/app-{n}.png')

@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-01",
+ "title": "Tuesday: openings day",
+ "note": "Week 1 of the intensive: safety. Do schoolwork first, then go top to bottom. If the shoulder or tiredness wins, do the short day at the bottom.",
+ "goals": [
+  "Checks first: before any move, list your checks and captures, then theirs.",
+  "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
+  "Clock: no think over 60 seconds on a quiet move; 8+ minutes left at move 20."
+ ],
+ "items": [
+  {
+   "id": "warm",
+   "t": "Warm-up",
+   "mins": "20 min",
+   "d": "The Intensive day routine, then redo problem 1-4 in the reader (it's due today).",
+   "acts": [
+    {
+     "label": "Start the warm-up",
+     "rt": "intensive"
+    },
+    {
+     "label": "Reader",
+     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
+    }
+   ]
+  },
+  {
+   "id": "games1",
+   "t": "Two rapid games",
+   "mins": "about 90 min",
+   "d": "15+10. Review each one right after: your thoughts first, then the engine, then grade the goals in the Review step.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "rest": true,
+   "t": "Break",
+   "mins": "15 min",
+   "d": "Away from the screen."
+  },
+  {
+   "id": "tactics",
+   "t": "Slow tactics",
+   "mins": "45 min",
+   "d": "30 minutes of Is Your Move Safe? in the reader (use its timer), then 15 minutes of Their threat and Is it safe?",
+   "acts": [
+    {
+     "label": "Reader",
+     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
+    },
+    {
+     "label": "Their threat",
+     "p": "threat"
+    },
+    {
+     "label": "Is it safe?",
+     "p": "safe"
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "rest": true,
+   "t": "Lunch",
+   "mins": "45-60 min",
+   "d": "A walk too, if you can."
+  },
+  {
+   "id": "open",
+   "t": "Openings",
+   "mins": "40 min",
+   "d": "The two holes from yesterday's games, then the Danish, then Punish-it.",
+   "list": [
+    "As White: 1.e4 e5 2.Nf3 d6 3.d4 Qf6 4.dxe5 dxe5 5.Bc4 Qc6? 6.Bxf7+! Kxf7 7.Ne5+ forks king and queen.",
+    "As Black: 1.e4 e5 2.Nf3 Nc6 3.a3 d5 4.Bb5 dxe4 5.Bxc6+ bxc6 6.Nxe5? Qg5! hits the knight and g2."
+   ],
+   "acts": [
+    {
+     "label": "White position",
+     "url": "https://lichess.org/analysis/rnb1kbnr/ppp2ppp/2q5/4p3/2B1P3/5N2/PPP2PPP/RNBQK2R_w_KQkq_-_2_6"
+    },
+    {
+     "label": "Black position",
+     "url": "https://lichess.org/analysis/r1bqkbnr/p1p2ppp/2p5/4N3/4p3/P7/1PPP1PPP/RNBQK2R_b_KQkq_-_0_6"
+    },
+    {
+     "label": "The Danish",
+     "p": "open",
+     "a": "danish"
+    },
+    {
+     "label": "Punish-it",
+     "p": "punish"
+    }
+   ]
+  },
+  {
+   "id": "silman",
+   "t": "Silman's endgame course",
+   "mins": "40 min",
+   "d": "From the start, on a real board. Say the plan before you read the solution."
+  },
+  {
+   "id": "b2",
+   "rest": true,
+   "t": "Break",
+   "mins": "15 min"
+  },
+  {
+   "id": "games2",
+   "t": "One or two more games",
+   "mins": "60-90 min",
+   "d": "15+10, only if you're still doing the checks. Two losses in a row ends games for today; after any loss, review and take 10 minutes before the next.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ]
+  },
+  {
+   "id": "wind",
+   "t": "Wind-down",
+   "mins": "20-30 min",
+   "d": "A Naroditsky speedrun. When he's winning, watch how he trades and plays it safe. Pause and guess now and then.",
+   "acts": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"
+    }
+   ]
+  }
+ ],
+ "foot": "Short day (about 2.5 hours): warm-up, one game with review, 30 minutes of the book, and Silman."
+}

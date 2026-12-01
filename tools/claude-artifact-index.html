@@ -894,6 +894,30 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
 .optoggle input:checked+.sw-track .sw-thumb{transform:translateX(18px)}
 .optoggle input:focus-visible+.sw-track{outline:2px solid var(--acc,#6ea8dc);outline-offset:2px}
 
+/* today's plan (today.json, written by the coach) */
+.plan{margin-top:0}
+.plan .card{padding:16px 18px}
+.plan .phead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.plan h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.plan .pnote{margin:6px 0 0;color:var(--soft);font-size:14px}
+.plan .goals{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.plan .goals b{font-size:13px;color:var(--soft);display:block;margin-bottom:4px}
+.plan .goals ol{margin:0;padding-left:20px}.plan .goals li{margin:3px 0;font-size:14px}
+.plan .pitems{list-style:none;margin:12px 0 0;padding:0}
+.plan .pit{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.plan .pit:first-child{border-top:0}
+.plan .tick{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;font:800 14px Inter,system-ui,sans-serif;padding:0}
+.plan .pit.done .tick{background:var(--go);border-color:var(--go)}
+.plan .pit.done .pt{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1.5px}
+.plan .pit.rest .pt{color:var(--soft)}
+.plan .pt{font-weight:650}.plan .pm{font-weight:500;color:var(--soft);font-size:13px;margin-left:6px}
+.plan .pd{font-size:13.5px;color:var(--soft);margin-top:2px}
+.plan .pd ul{margin:4px 0 0;padding-left:18px}
+.plan .pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plan .pacts .chip{height:34px;font-size:13px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:999px}
+.plan .pacts .chip:hover{border-color:var(--acc)}
+.plan .pfoot{margin:10px 0 0;font-size:13px;color:var(--soft)}
+
 /* block timer in the top bar */
 #tmr{width:auto;min-width:38px;padding:0 10px;display:flex;align-items:center;gap:6px;font:600 14px/1 inherit;font-variant-numeric:tabular-nums}
 #tmr svg{flex:none}
@@ -930,6 +954,7 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
 <main id="scroller">
 
 <section class="wrap" id="v-home">
+  <div class="sect plan" id="plan-sect" hidden><div class="card" id="plan"></div></div>
   <div class="hub">
     <div class="hcard h-puz">
       <div class="hhead"><span class="hicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><h2>Puzzles</h2><p class="small" id="h-puz-sub">Your own positions plus themed tactics.</p></div></div>
@@ -1166,6 +1191,7 @@ import { Chess } from './chess.js';
     for (const [id, c] of Object.entries(newer.cards || {})) { const o = m.cards[id]; m.cards[id] = !o || (c.seen || 0) >= (o.seen || 0) ? c : o; }
     m.days = { ...(older.days || {}) };
     for (const [d, n] of Object.entries(newer.days || {})) m.days[d] = Math.max(n || 0, m.days[d] || 0);
+    if (a.plan && b.plan && a.plan.date === b.plan.date) m.plan = { date: a.plan.date, done: { ...(older.plan.done || {}), ...(newer.plan.done || {}) } };
     m.xp = Math.max(a.xp || 0, b.xp || 0); m.best = Math.max(a.best || 0, b.best || 0);
     m._t = Math.max(a._t || 0, b._t || 0);
     return m;
@@ -2452,8 +2478,29 @@ import { Chess } from './chess.js';
     ];
     return items.slice(0, limit || items.length).map(([k, a, t, d]) => `<button class="opt" data-p="${k}" data-a="${a}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join('');
   }
+  // ---------- today's plan: today.json is written by the coach each day; ticks sync with the rest of the state ----------
+  let PLAN = null;
+  function renderPlan() {
+    const box = $('plan'), sec = $('plan-sect');
+    if (!PLAN || PLAN.date !== today() || !Array.isArray(PLAN.items)) { sec.hidden = true; return; }
+    if (!st.plan || st.plan.date !== PLAN.date) st.plan = { date: PLAN.date, done: {} };
+    const done = st.plan.done, work = PLAN.items.filter((x) => !x.rest), nd = work.filter((x) => done[x.id]).length;
+    const act = (a) => a.url && /^https:\/\//.test(a.url) ? `<a class="chip" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)} ↗</a>`
+      : a.rt ? `<a class="chip" href="#session" data-plan-rt="${esc(a.rt)}">${esc(a.label)}</a>`
+      : a.p ? `<button class="chip" type="button" data-p="${esc(a.p)}" data-a="${esc(a.a || '')}">${esc(a.label)}</button>` : '';
+    box.innerHTML = `<div class="phead"><h3>${esc(PLAN.title || "Today's plan")}</h3><span class="small">${nd} of ${work.length} done</span></div>
+      ${PLAN.note ? `<p class="pnote">${esc(PLAN.note)}</p>` : ''}
+      ${PLAN.goals && PLAN.goals.length ? `<div class="goals"><b>Process goals for every game</b><ol>${PLAN.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol></div>` : ''}
+      <ol class="pitems">${PLAN.items.map((x) => `<li class="pit${done[x.id] ? ' done' : ''}${x.rest ? ' rest' : ''}">
+        ${x.rest ? '<span></span>' : `<button class="tick" type="button" data-plan-tick="${esc(x.id)}" aria-label="Mark ${esc(x.t)} done" aria-pressed="${done[x.id] ? 'true' : 'false'}">${done[x.id] ? '✓' : ''}</button>`}
+        <div><span class="pt">${esc(x.t)}</span>${x.mins ? `<span class="pm">${esc(x.mins)}</span>` : ''}
+        ${x.d ? `<div class="pd">${esc(x.d)}${x.list && x.list.length ? `<ul>${x.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+        ${x.acts && x.acts.length ? `<div class="pacts">${x.acts.map(act).join('')}</div>` : ''}</div></li>`).join('')}</ol>
+      ${PLAN.foot ? `<p class="pfoot">${esc(PLAN.foot)}</p>` : ''}`;
+    sec.hidden = false;
+  }
   function renderHome() {
-    mode = null; show('home');
+    mode = null; show('home'); renderPlan();
     $('localnote').hidden = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const s = st.session && st.session.date === today() ? st.session : null, stp = s ? s.step : 0;
     const R = routineOf(s), STEPS = R.steps;
@@ -2550,6 +2597,10 @@ import { Chess } from './chess.js';
     $('cells').innerHTML = P.map((p) => { const c = st.cards[p.id]; const cls = !c ? '' : c.box === 0 && c.miss ? 'f' : 'b' + c.box; return `<button class="cell ${cls}" data-p="own" data-a="${p.id}" title="${esc(p.game.opp)} · ${esc(p.game.move)}" aria-label="Your game vs ${esc(p.game.opp)}"></button>`; }).join('');
   }
   document.addEventListener('click', (e) => {
+    const tk = e.target.closest('[data-plan-tick]');
+    if (tk && st.plan) { const id = tk.dataset.planTick; if (st.plan.done[id]) delete st.plan.done[id]; else st.plan.done[id] = true; save(); const sc = $('scroller'), y = sc.scrollTop; renderPlan(); sc.scrollTop = y; return; }
+    const pr = e.target.closest('[data-plan-rt]');
+    if (pr) { const k = pr.dataset.planRt, s = st.session && st.session.date === today() ? st.session : null; if (ROUTINES[k]) { st.routine = k; if (s && (s.routine || 'full') !== k && !s.step && !s.count) s.routine = k; save(); } return; }
     const r = e.target.closest('[data-rt]');
     if (r) {
       const k = r.dataset.rt, s = st.session && st.session.date === today() ? st.session : null;
@@ -2671,6 +2722,7 @@ import { Chess } from './chess.js';
   }
   window.addEventListener('hashchange', route);
 
+  fetch('today.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => { PLAN = j; if (location.hash === '' || location.hash === '#home') renderPlan(); }).catch(() => {});
   Promise.all([...['puzzles.json', 'themes.json', 'openings.json'].map((f) => fetch(f).then((r) => r.json())), fetch('deviations.json').then((r) => r.json()).catch(() => []), fetch('drills.json').then((r) => r.json()).catch(() => null), fetch('study.json').then((r) => r.json()).catch(() => null), fetch('themes2.json').then((r) => r.json()).catch(() => ({}))])
     .then(([p, t, o, d, dr, sd, t2]) => { P = p; byId = Object.fromEntries(P.map((x) => [x.id, x])); T = { ...(t2 || {}), ...t }; { const kn = Object.values(st.prate || {}).filter((v) => v > 0); if (kn.length >= 3) { const avg = Math.round(kn.reduce((x, y) => x + y, 0) / kn.length); for (const k of Object.keys(t2 || {})) START_RATING[k] = Math.max(START_RATING[k], avg); } } O = o; D = Array.isArray(d) ? d : []; DR = dr && dr.safe ? dr : DR; SD = sd && sd.mates ? sd : SD; indexDevs(); route(); })
     .catch(() => { document.querySelector('#v-home .card').insertAdjacentHTML('afterbegin', '<p class="small">Could not load the puzzles. Reload the page.</p>'); route(); });
