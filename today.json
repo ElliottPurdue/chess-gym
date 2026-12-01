@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
  "title": "Tuesday: openings day",
- "note": "Fever from the vaccines: today's chess is done. You played 2 games, did 12 book problems and the drills. Rest. If you feel like something easy, watch the Philidor video lying down; nothing else.",
+ "note": "Back after resting. Learning first while you see how the fever goes; one game at the end only if your head feels clear.",
  "goals": [
   "Checks first: before any move, list your checks and captures, then theirs.",
   "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
@@ -73,7 +73,7 @@
    "t": "Break",
    "mins": "10 min",
    "d": "Away from the screen.",
-   "at": "skip"
+   "at": "done"
   },
   {
    "id": "open",
@@ -103,21 +103,21 @@
      "p": "punish"
     }
    ],
-   "at": "skip"
+   "at": "3:30"
   },
   {
    "id": "b3",
    "rest": true,
    "t": "Break",
    "mins": "10 min",
-   "at": "skip"
+   "at": "4:10"
   },
   {
    "id": "silman",
-   "t": "Optional: the Philidor video",
+   "t": "Rook endings, then Silman",
    "mins": "40 min",
-   "d": "Only if you feel like it, lying down. The Gym practice and Silman can wait for tomorrow.",
-   "at": "optional",
+   "d": "A short Philidor explainer video first, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
+   "at": "4:20",
    "acts": [
     {
      "label": "Philidor video",
@@ -140,20 +140,20 @@
    "rest": true,
    "t": "Break",
    "mins": "15 min",
-   "at": "skip"
+   "at": "5:00"
   },
   {
    "id": "games2",
-   "t": "One or two more games",
+   "t": "One game, if your head is clear",
    "mins": "60-90 min",
-   "d": "15+10, only if you're still doing the checks. Two losses in a row ends games for today; after any loss, review and take 10 minutes before the next.",
+   "d": "15+10. Skip it if the fever is back or the checks feel like an effort. A loss ends games for today.",
    "acts": [
     {
      "label": "Chess.com",
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "skip"
+   "at": "5:15"
   },
   {
    "id": "wind",
@@ -166,8 +166,8 @@
      "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"
     }
    ],
-   "at": "optional"
+   "at": "Evening"
   }
  ],
- "foot": "Rest is part of the plan. Tomorrow we pick up where you left off, adjusted to how you feel."
+ "foot": "If the fever comes back, stop wherever you are: today already counts."
 }
