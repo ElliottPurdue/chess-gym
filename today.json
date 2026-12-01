@@ -11,8 +11,8 @@
   {
    "id": "warm",
    "t": "Warm-up",
-   "mins": "20 min",
-   "d": "The Intensive day routine, then redo problem 1-4 in the reader (it's due today).",
+   "mins": "done",
+   "d": "Today's warm-up was the 5-minute one. From tomorrow it's about 15 minutes, with checks-first tactics and your own positions added. Still to do: redo problem 1-4 in the reader.",
    "acts": [
     {
      "label": "Start the warm-up",
@@ -36,7 +36,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "10:50"
+   "at": "10:40"
   },
   {
    "id": "lunch",
@@ -44,7 +44,7 @@
    "t": "Lunch",
    "mins": "45-60 min",
    "d": "Right after your games, away from the screen. A walk too, if you can.",
-   "at": "12:20"
+   "at": "12:10"
   },
   {
    "id": "tactics",
@@ -65,7 +65,7 @@
      "p": "safe"
     }
    ],
-   "at": "1:15"
+   "at": "1:05"
   },
   {
    "id": "b1",
@@ -73,7 +73,7 @@
    "t": "Break",
    "mins": "10 min",
    "d": "Away from the screen.",
-   "at": "2:00"
+   "at": "1:50"
   },
   {
    "id": "open",
@@ -103,28 +103,28 @@
      "p": "punish"
     }
    ],
-   "at": "2:10"
+   "at": "2:00"
   },
   {
    "id": "b3",
    "rest": true,
    "t": "Break",
    "mins": "10 min",
-   "at": "2:50"
+   "at": "2:40"
   },
   {
    "id": "silman",
    "t": "Silman's endgame course",
    "mins": "40 min",
    "d": "From the start, on a real board. Say the plan before you read the solution.",
-   "at": "3:00"
+   "at": "2:50"
   },
   {
    "id": "b2",
    "rest": true,
    "t": "Break",
    "mins": "15 min",
-   "at": "3:40"
+   "at": "3:30"
   },
   {
    "id": "games2",
@@ -137,7 +137,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "3:55"
+   "at": "3:45"
   },
   {
    "id": "wind",
