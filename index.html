@@ -1998,8 +1998,10 @@ import { Chess } from './chess.js';
       const right = saysSafe === x.safe, c = grade(x.id, right);
       $('choice').innerHTML = ''; clearMarks();
       if (right) { st.combo++; st.best = Math.max(st.best, st.combo); sGood(); } else { st.combo = 0; sBad(); }
-      playUci(x.move);
-      const body = x.safe
+      if (x.missed) { arrows = [[x.missed.uci.slice(0, 2), x.missed.uci.slice(2, 4)]]; drawArrows(); } else playUci(x.move);
+      const body = x.missed
+        ? `<p><b>${esc(x.moveSan)} was safe</b>: it doesn't hang anything. But you had better: <span class="mv">${esc(x.missed.san)}</span> (the arrow), worth ${pawns(x.missed.loss)} more. Your own checks and captures come first.</p>`
+        : x.safe
         ? `<p><b>${esc(x.moveSan)} was safe.</b> You played it in the game and the engine agrees: nothing loses.</p>`
         : `<p><b>${esc(x.moveSan)} was a blunder</b>: ${x.loss >= 1400 ? 'it allows mate' : `it costs ${pawns(x.loss)}`}. Their reply: <span class="mv">${esc(x.line)}</span></p>`;
       showRes(right ? 'good' : 'bad', right ? (st.combo > 2 ? `Right. ${st.combo} in a row` : 'Right') : x.safe ? 'It was actually fine' : 'It was a blunder', body + `<p class="small">${backIn(c)}</p>`);

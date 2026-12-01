@@ -19,3 +19,8 @@ The same app also runs as a claude.ai artifact (slug 63dc72c9-d42c-4987-a7d3-e34
 - `study_mates_kpk.py`, `study_rook_lines.py` → `study.json` (mate patterns, king-and-pawn positions, Lucena/Philidor).
 - `themes2_pick.py` → `themes2.json` (22 extra themes from the Lichess open puzzle database, CC0).
 - Openings (`openings.json`) and punish positions (`deviations.json`) were engine-checked by earlier scripts; add new lines by hand and verify every move with python-chess and Stockfish.
+
+
+## Is it safe? labels
+
+After `drills_generate.py`, run `python3 tools/drills_reclassify.py drills.json`: a stored blunder that hangs nothing and leaves him no worse than -1.5 becomes `safe: true` with `missed` (the better move he had), so the drill only calls a move unsafe when it really is.
