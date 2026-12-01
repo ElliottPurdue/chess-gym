@@ -844,6 +844,8 @@ html.standalone button,html.standalone a,html.standalone .sq{touch-action:manipu
 /* home-screen app: no sideways rubber-banding, portrait only */
 html.standalone,html.standalone body,html.standalone #scroller{overscroll-behavior:none}
 html.standalone #scroller{overflow-x:hidden;touch-action:pan-y}
+/* wide windows (the installed PC app): the page scrolls, not #scroller, so let the mouse wheel pass through to it */
+@media (min-width:601px){html.standalone #scroller{overscroll-behavior:auto}}
 html.standalone,html.standalone body{touch-action:pan-y}
 @media (max-width:600px){ html.standalone nav{padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 18px))!important} }
 .rotate{display:none}
