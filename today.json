@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
  "title": "Tuesday: openings day",
- "note": "Week 1 of the intensive: safety. Started at 10:30, so lunch moves right after the games. If the shoulder or tiredness wins, do the short day at the bottom.",
+ "note": "Week 1 of the intensive: safety. Morning done (1-1 in games). Afternoon from 2:15 after a longer rest. If you start fading, skip the last games and keep the endgame block.",
  "goals": [
   "Checks first: before any move, list your checks and captures, then theirs.",
   "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
@@ -23,7 +23,7 @@
      "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
     }
    ],
-   "at": "10:30"
+   "at": "done"
   },
   {
    "id": "games1",
@@ -36,7 +36,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "10:40"
+   "at": "done"
   },
   {
    "id": "lunch",
@@ -44,13 +44,13 @@
    "t": "Lunch",
    "mins": "45-60 min",
    "d": "Right after your games, away from the screen. A walk too, if you can.",
-   "at": "12:10"
+   "at": "done"
   },
   {
    "id": "tactics",
    "t": "Slow tactics",
    "mins": "45 min",
-   "d": "30 minutes of Is Your Move Safe? in the reader (use its timer), then 15 minutes of Their threat and Is it safe?",
+   "d": "New problems from 1-5 on: 30 minutes in the reader (use its timer), then 15 minutes of Their threat and Is it safe? Don't redo the ones you got right.",
    "acts": [
     {
      "label": "Reader",
@@ -65,7 +65,7 @@
      "p": "safe"
     }
    ],
-   "at": "1:05"
+   "at": "2:15"
   },
   {
    "id": "b1",
@@ -73,7 +73,7 @@
    "t": "Break",
    "mins": "10 min",
    "d": "Away from the screen.",
-   "at": "1:50"
+   "at": "3:00"
   },
   {
    "id": "open",
@@ -103,22 +103,26 @@
      "p": "punish"
     }
    ],
-   "at": "2:00"
+   "at": "3:10"
   },
   {
    "id": "b3",
    "rest": true,
    "t": "Break",
    "mins": "10 min",
-   "at": "2:40"
+   "at": "3:50"
   },
   {
    "id": "silman",
    "t": "Rook endings, then Silman",
    "mins": "40 min",
-   "d": "20 minutes of Philidor in the Gym (this morning's game was lost exactly there), then 20 minutes of Silman from the start, on a real board.",
-   "at": "2:50",
+   "d": "First a short video that explains the Philidor and Lucena ideas, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
+   "at": "4:00",
    "acts": [
+    {
+     "label": "Philidor video",
+     "url": "https://www.youtube.com/results?search_query=philidor+position+rook+endgame+explained"
+    },
     {
      "label": "Philidor",
      "p": "ending",
@@ -136,7 +140,7 @@
    "rest": true,
    "t": "Break",
    "mins": "15 min",
-   "at": "3:30"
+   "at": "4:40"
   },
   {
    "id": "games2",
@@ -149,7 +153,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "3:45"
+   "at": "4:55"
   },
   {
    "id": "wind",
