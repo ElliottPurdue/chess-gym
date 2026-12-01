@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
  "title": "Tuesday: openings day",
- "note": "Week 1 of the intensive: safety. Morning done (1-1 in games). Afternoon from 2:15 after a longer rest. If you start fading, skip the last games and keep the endgame block.",
+ "note": "Fever from the vaccines: today's chess is done. You played 2 games, did 12 book problems and the drills. Rest. If you feel like something easy, watch the Philidor video lying down; nothing else.",
  "goals": [
   "Checks first: before any move, list your checks and captures, then theirs.",
   "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
@@ -65,7 +65,7 @@
      "p": "safe"
     }
    ],
-   "at": "2:15"
+   "at": "done"
   },
   {
    "id": "b1",
@@ -73,7 +73,7 @@
    "t": "Break",
    "mins": "10 min",
    "d": "Away from the screen.",
-   "at": "3:00"
+   "at": "skip"
   },
   {
    "id": "open",
@@ -103,21 +103,21 @@
      "p": "punish"
     }
    ],
-   "at": "3:10"
+   "at": "skip"
   },
   {
    "id": "b3",
    "rest": true,
    "t": "Break",
    "mins": "10 min",
-   "at": "3:50"
+   "at": "skip"
   },
   {
    "id": "silman",
-   "t": "Rook endings, then Silman",
+   "t": "Optional: the Philidor video",
    "mins": "40 min",
-   "d": "First a short video that explains the Philidor and Lucena ideas, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
-   "at": "4:00",
+   "d": "Only if you feel like it, lying down. The Gym practice and Silman can wait for tomorrow.",
+   "at": "optional",
    "acts": [
     {
      "label": "Philidor video",
@@ -140,7 +140,7 @@
    "rest": true,
    "t": "Break",
    "mins": "15 min",
-   "at": "4:40"
+   "at": "skip"
   },
   {
    "id": "games2",
@@ -153,7 +153,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "4:55"
+   "at": "skip"
   },
   {
    "id": "wind",
@@ -166,8 +166,8 @@
      "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"
     }
    ],
-   "at": "Evening"
+   "at": "optional"
   }
  ],
- "foot": "Short day (about 2.5 hours): warm-up, one game with review, 30 minutes of the book, and Silman."
+ "foot": "Rest is part of the plan. Tomorrow we pick up where you left off, adjusted to how you feel."
 }
