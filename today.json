@@ -114,10 +114,22 @@
   },
   {
    "id": "silman",
-   "t": "Silman's endgame course",
+   "t": "Rook endings, then Silman",
    "mins": "40 min",
-   "d": "From the start, on a real board. Say the plan before you read the solution.",
-   "at": "2:50"
+   "d": "20 minutes of Philidor in the Gym (this morning's game was lost exactly there), then 20 minutes of Silman from the start, on a real board.",
+   "at": "2:50",
+   "acts": [
+    {
+     "label": "Philidor",
+     "p": "ending",
+     "a": "rook-phil"
+    },
+    {
+     "label": "Lucena",
+     "p": "ending",
+     "a": "rook-luc"
+    }
+   ]
   },
   {
    "id": "b2",
