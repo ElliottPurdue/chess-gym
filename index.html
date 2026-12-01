@@ -911,6 +911,7 @@ html.standalone #sbcap{display:block;position:fixed;top:0;left:0;right:0;height:
 .plan .pit.done .tick{background:var(--go);border-color:var(--go)}
 .plan .pit.done .pt{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1.5px}
 .plan .pit.rest .pt{color:var(--soft)}
+.plan .pat{font:700 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--acc);margin-right:8px}
 .plan .pt{font-weight:650}.plan .pm{font-weight:500;color:var(--soft);font-size:13px;margin-left:6px}
 .plan .pd{font-size:13.5px;color:var(--soft);margin-top:2px}
 .plan .pd ul{margin:4px 0 0;padding-left:18px}
@@ -2501,7 +2502,7 @@ import { Chess } from './chess.js';
       ${PLAN.goals && PLAN.goals.length ? `<div class="goals"><b>Process goals for every game</b><ol>${PLAN.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ol></div>` : ''}
       <ol class="pitems">${PLAN.items.map((x) => `<li class="pit${done[x.id] ? ' done' : ''}${x.rest ? ' rest' : ''}">
         ${x.rest ? '<span></span>' : `<button class="tick" type="button" data-plan-tick="${esc(x.id)}" aria-label="Mark ${esc(x.t)} done" aria-pressed="${done[x.id] ? 'true' : 'false'}">${done[x.id] ? '✓' : ''}</button>`}
-        <div><span class="pt">${esc(x.t)}</span>${x.mins ? `<span class="pm">${esc(x.mins)}</span>` : ''}
+        <div>${x.at ? `<span class="pat">${esc(x.at)}</span>` : ''}<span class="pt">${esc(x.t)}</span>${x.mins ? `<span class="pm">${esc(x.mins)}</span>` : ''}
         ${x.d ? `<div class="pd">${esc(x.d)}${x.list && x.list.length ? `<ul>${x.list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}</div>` : ''}
         ${x.acts && x.acts.length ? `<div class="pacts">${x.acts.map(act).join('')}</div>` : ''}</div></li>`).join('')}</ol>
       ${PLAN.foot ? `<p class="pfoot">${esc(PLAN.foot)}</p>` : ''}`;
