@@ -1,7 +1,7 @@
 {
- "date": "2026-12-01",
- "title": "Tuesday: openings day",
- "note": "Back after resting. Learning first while you see how the fever goes; one game at the end only if your head feels clear.",
+ "date": "2026-12-02",
+ "title": "Wednesday: games and endgames",
+ "note": "Work's done, so the afternoon and evening are chess. Fog check before every rated game: if your head isn't clear, play unrated or do the Gym instead.",
  "goals": [
   "Checks first: before any move, list your checks and captures, then theirs.",
   "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
@@ -11,61 +11,18 @@
   {
    "id": "warm",
    "t": "Warm-up",
-   "mins": "done",
-   "d": "Today's warm-up was the 5-minute one. From tomorrow it's about 15 minutes, with checks-first tactics and your own positions added. Still to do: redo problem 1-4 in the reader.",
-   "acts": [
-    {
-     "label": "Start the warm-up",
-     "rt": "intensive"
-    },
-    {
-     "label": "Reader",
-     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
-    }
-   ],
-   "at": "done"
+   "mins": "15 min",
+   "d": "The Intensive day warm-up: checks-first tactics, their threat, is it safe, your positions.",
+   "acts": [{"label": "Start the warm-up", "rt": "intensive"}],
+   "at": "3:45"
   },
   {
    "id": "games1",
-   "t": "Two rapid games",
-   "mins": "about 90 min",
-   "d": "15+10. Review each one right after: your thoughts first, then the engine, then grade the goals in the Review step.",
-   "acts": [
-    {
-     "label": "Chess.com",
-     "url": "https://www.chess.com/play/online"
-    }
-   ],
-   "at": "done"
-  },
-  {
-   "id": "lunch",
-   "rest": true,
-   "t": "Lunch",
-   "mins": "45-60 min",
-   "d": "Right after your games, away from the screen. A walk too, if you can.",
-   "at": "done"
-  },
-  {
-   "id": "tactics",
-   "t": "Slow tactics",
-   "mins": "45 min",
-   "d": "New problems from 1-5 on: 30 minutes in the reader (use its timer), then 15 minutes of Their threat and Is it safe? Don't redo the ones you got right.",
-   "acts": [
-    {
-     "label": "Reader",
-     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
-    },
-    {
-     "label": "Their threat",
-     "p": "threat"
-    },
-    {
-     "label": "Is it safe?",
-     "p": "safe"
-    }
-   ],
-   "at": "done"
+   "t": "Rapid game 1, then review it",
+   "mins": "about 60 min",
+   "d": "15+10. Right after: your own thoughts first, then the engine, then grade the 3 goals. Send it to me if it's a loss.",
+   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "at": "4:05"
   },
   {
    "id": "b1",
@@ -73,105 +30,63 @@
    "t": "Break",
    "mins": "10 min",
    "d": "Away from the screen.",
-   "at": "done"
+   "at": "5:05"
   },
   {
-   "id": "open",
-   "t": "Openings",
-   "mins": "40 min",
-   "d": "The two holes from yesterday's games, then the Danish, then your own positions: real mistakes opponents at your level made against you.",
-   "list": [
-    "As White: 1.e4 e5 2.Nf3 d6 3.d4 Qf6 4.dxe5 dxe5 5.Bc4 Qc6? 6.Bxf7+! Kxf7 7.Ne5+ forks king and queen.",
-    "As Black: 1.e4 e5 2.Nf3 Nc6 3.a3 d5 4.Bb5 dxe4 5.Bxc6+ bxc6 6.Nxe5? Qg5! hits the knight and g2."
-   ],
-   "acts": [
-    {
-     "label": "White position",
-     "url": "https://lichess.org/analysis/rnb1kbnr/ppp2ppp/2q5/4p3/2B1P3/5N2/PPP2PPP/RNBQK2R_w_KQkq_-_2_6"
-    },
-    {
-     "label": "Black position",
-     "url": "https://lichess.org/analysis/r1bqkbnr/p1p2ppp/2p5/4N3/4p3/P7/1PPP1PPP/RNBQK2R_b_KQkq_-_0_6"
-    },
-    {
-     "label": "The Danish",
-     "p": "open",
-     "a": "danish"
-    },
-    {
-     "label": "Your positions",
-     "p": "own"
-    }
-   ],
-   "at": "done"
-  },
-  {
-   "id": "b3",
-   "rest": true,
-   "t": "Break",
-   "mins": "10 min",
-   "at": "4:10"
+   "id": "book",
+   "t": "Is Your Move Safe?",
+   "mins": "35 min",
+   "d": "Redo 1-8 and 1-9 first, then new problems from 1-13. Before you lock in an answer, list every check for both sides: that's what 1-8 was about.",
+   "acts": [{"label": "Reader", "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"}],
+   "at": "5:15"
   },
   {
    "id": "silman",
-   "t": "Rook endings, then Silman",
+   "t": "Silman, Parts Two and Three",
    "mins": "40 min",
-   "d": "GM Alex Ipatov's Philidor video first, then 20 minutes of Philidor in the Gym (say the plan out loud before each move), then Silman from the start on a real board.",
-   "at": "4:20",
-   "acts": [
-    {
-     "label": "Philidor video",
-     "url": "https://www.youtube.com/watch?v=FXxgPK5AceU"
-    },
-    {
-     "label": "Naroditsky's article",
-     "url": "https://www.chess.com/article/view/the-two-rook-endings-you-must-know"
-    },
-    {
-     "label": "Philidor",
-     "p": "ending",
-     "a": "rook-phil"
-    },
-    {
-     "label": "Lucena",
-     "p": "ending",
-     "a": "rook-luc"
-    }
-   ]
+   "d": "A self-test on a real board: read each diagram, say the answer, then check. Skip what's instant; slow down on anything you'd get wrong, especially the opposition.",
+   "at": "5:50"
   },
   {
-   "id": "b2",
+   "id": "dinner",
    "rest": true,
-   "t": "Break",
-   "mins": "15 min",
-   "at": "5:00"
+   "t": "Dinner",
+   "mins": "45 min",
+   "d": "Away from the screen.",
+   "at": "6:30"
   },
   {
    "id": "games2",
-   "t": "One game, if your head is clear",
-   "mins": "60-90 min",
-   "d": "15+10. Skip it if the fever is back or the checks feel like an effort. A loss ends games for today.",
-   "acts": [
-    {
-     "label": "Chess.com",
-     "url": "https://www.chess.com/play/online"
-    }
-   ],
-   "at": "5:15"
+   "t": "Rapid game 2, then review it",
+   "mins": "about 60 min",
+   "d": "15+10, after a fog check. Same three goals.",
+   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "at": "7:15"
+  },
+  {
+   "id": "rook",
+   "t": "Rook endings, spaced review",
+   "mins": "15 min",
+   "d": "A few Philidor and Lucena positions from the Gym. Say the plan before each move.",
+   "acts": [{"label": "Philidor", "p": "ending", "a": "rook-phil"}, {"label": "Lucena", "p": "ending", "a": "rook-luc"}],
+   "at": "8:15"
+  },
+  {
+   "id": "games3",
+   "t": "Game 3, only if you're fresh",
+   "mins": "about 60 min",
+   "d": "Skip it after two losses in a row, or if the checks start to feel like an effort.",
+   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "at": "8:30"
   },
   {
    "id": "wind",
    "t": "Wind-down",
    "mins": "20-30 min",
-   "d": "A Naroditsky speedrun. When he's winning, watch how he trades and plays it safe. Pause and guess now and then.",
-   "acts": [
-    {
-     "label": "YouTube",
-     "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"
-    }
-   ],
+   "d": "A Naroditsky speedrun, or the next Silman section.",
+   "acts": [{"label": "YouTube", "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"}],
    "at": "Evening"
   }
  ],
- "foot": "If the fever comes back, stop wherever you are: today already counts."
+ "foot": "No game cap: keep playing while you're still checking their threats and reviewing each loss. Two losses in a row ends games for today."
 }
