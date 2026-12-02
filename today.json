@@ -13,7 +13,12 @@
    "t": "Warm-up",
    "mins": "15 min",
    "d": "The Intensive day warm-up: checks-first tactics, their threat, is it safe, your positions.",
-   "acts": [{"label": "Start the warm-up", "rt": "intensive"}],
+   "acts": [
+    {
+     "label": "Start the warm-up",
+     "rt": "intensive"
+    }
+   ],
    "at": "3:45"
   },
   {
@@ -21,7 +26,12 @@
    "t": "Rapid game 1, then review it",
    "mins": "about 60 min",
    "d": "15+10. Right after: your own thoughts first, then the engine, then grade the 3 goals. Send it to me if it's a loss.",
-   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
    "at": "4:05"
   },
   {
@@ -37,7 +47,12 @@
    "t": "Is Your Move Safe?",
    "mins": "35 min",
    "d": "Redo 1-8 and 1-9 first, then new problems from 1-13. Before you lock in an answer, list every check for both sides: that's what 1-8 was about.",
-   "acts": [{"label": "Reader", "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"}],
+   "acts": [
+    {
+     "label": "Reader",
+     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
+    }
+   ],
    "at": "5:15"
   },
   {
@@ -48,19 +63,38 @@
    "at": "5:50"
   },
   {
+   "id": "caro",
+   "t": "Caro-Kann Advance: 3...c5",
+   "mins": "10 min",
+   "d": "Today's opening. The Gym already has the line: 4.dxc5 e6 5.Be3, hold the c5 pawn, pin with Bb5, develop fast. Play it through until you can do it without hints.",
+   "acts": [
+    {
+     "label": "Drill the line",
+     "p": "open",
+     "a": "caro-c5"
+    }
+   ],
+   "at": "6:30"
+  },
+  {
    "id": "dinner",
    "rest": true,
    "t": "Dinner",
    "mins": "45 min",
    "d": "Away from the screen.",
-   "at": "6:30"
+   "at": "6:40"
   },
   {
    "id": "games2",
    "t": "Rapid game 2, then review it",
    "mins": "about 60 min",
    "d": "15+10, after a fog check. Same three goals.",
-   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
    "at": "7:15"
   },
   {
@@ -68,7 +102,18 @@
    "t": "Rook endings, spaced review",
    "mins": "15 min",
    "d": "A few Philidor and Lucena positions from the Gym. Say the plan before each move.",
-   "acts": [{"label": "Philidor", "p": "ending", "a": "rook-phil"}, {"label": "Lucena", "p": "ending", "a": "rook-luc"}],
+   "acts": [
+    {
+     "label": "Philidor",
+     "p": "ending",
+     "a": "rook-phil"
+    },
+    {
+     "label": "Lucena",
+     "p": "ending",
+     "a": "rook-luc"
+    }
+   ],
    "at": "8:15"
   },
   {
@@ -76,7 +121,12 @@
    "t": "Game 3, only if you're fresh",
    "mins": "about 60 min",
    "d": "Skip it after two losses in a row, or if the checks start to feel like an effort.",
-   "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}],
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
    "at": "8:30"
   },
   {
@@ -84,7 +134,12 @@
    "t": "Wind-down",
    "mins": "20-30 min",
    "d": "A Naroditsky speedrun, or the next Silman section.",
-   "acts": [{"label": "YouTube", "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"}],
+   "acts": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query=naroditsky+speedrun"
+    }
+   ],
    "at": "Evening"
   }
  ],
