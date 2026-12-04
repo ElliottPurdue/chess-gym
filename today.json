@@ -48,14 +48,6 @@
    "at": "11:25"
   },
   {
-   "id": "lunch",
-   "rest": true,
-   "t": "Lunch",
-   "mins": "45 min",
-   "d": "Away from the screen.",
-   "at": "12:20"
-  },
-  {
    "id": "g3",
    "t": "Game 3",
    "mins": "about 50 min",
@@ -66,14 +58,22 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "1:05"
+   "at": "12:25"
+  },
+  {
+   "id": "lunch",
+   "rest": true,
+   "t": "Lunch",
+   "mins": "about 1 h",
+   "d": "With your roommates.",
+   "at": "1:30"
   },
   {
    "id": "study",
    "t": "Study: what the games showed",
    "mins": "25 min",
    "d": "I'll pick this from your morning games: one pattern, drilled. Books are optional today.",
-   "at": "2:00"
+   "at": "2:30"
   },
   {
    "id": "g4",
@@ -86,7 +86,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "2:30"
+   "at": "3:00"
   },
   {
    "id": "b2",
@@ -94,7 +94,7 @@
    "t": "Break",
    "mins": "15 min",
    "d": "Walk, water, no screen.",
-   "at": "3:25"
+   "at": "3:55"
   },
   {
    "id": "g5",
@@ -107,7 +107,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "3:40"
+   "at": "4:10"
   },
   {
    "id": "more",
