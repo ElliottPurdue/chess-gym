@@ -32,7 +32,28 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "10:30"
+   "at": "11:05"
+  },
+  {
+   "id": "study",
+   "t": "Study: what the games showed",
+   "mins": "30 min",
+   "d": "From your games: finishing the count. Redo 1-5, then problems from 2-2 in the reader. In every capture line, look at the last square and name the piece that takes back before you judge it.",
+   "at": "11:55",
+   "acts": [
+    {
+     "label": "Reader",
+     "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"
+    }
+   ]
+  },
+  {
+   "id": "lunch",
+   "rest": true,
+   "t": "Lunch",
+   "mins": "about 1 h",
+   "d": "With your roommates.",
+   "at": "12:30"
   },
   {
    "id": "g2",
@@ -45,7 +66,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "11:25"
+   "at": "1:30"
   },
   {
    "id": "g3",
@@ -58,22 +79,15 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "12:25"
-  },
-  {
-   "id": "lunch",
-   "rest": true,
-   "t": "Lunch",
-   "mins": "about 1 h",
-   "d": "With your roommates.",
-   "at": "1:30"
-  },
-  {
-   "id": "study",
-   "t": "Study: what the games showed",
-   "mins": "25 min",
-   "d": "I'll pick this from your morning games: one pattern, drilled. Books are optional today.",
    "at": "2:30"
+  },
+  {
+   "id": "b2",
+   "rest": true,
+   "t": "Break",
+   "mins": "15 min",
+   "d": "Walk, water, no screen.",
+   "at": "3:25"
   },
   {
    "id": "g4",
@@ -86,15 +100,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "3:00"
-  },
-  {
-   "id": "b2",
-   "rest": true,
-   "t": "Break",
-   "mins": "15 min",
-   "d": "Walk, water, no screen.",
-   "at": "3:55"
+   "at": "3:40"
   },
   {
    "id": "g5",
@@ -107,7 +113,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "4:10"
+   "at": "4:40"
   },
   {
    "id": "more",
