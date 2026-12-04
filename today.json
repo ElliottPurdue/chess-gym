@@ -1,20 +1,127 @@
 {
- "date": "2026-12-03",
- "title": "Thursday: three games",
- "note": "About 4 hours. More games, shorter reviews: about 15 minutes per loss (your thoughts first, then the engine on the 2-3 big swings), 5 per win. Fog check before each rated game.",
+ "date": "2026-12-04",
+ "title": "Friday: play day",
+ "note": "The new route: mostly playing. One moment per game, a short study block from what your games show, and that's it.",
  "goals": [
-  "Checks first: before any move, list your checks and captures, then theirs.",
-  "The landing square: count its attackers and defenders, and ask what the moving piece was guarding.",
-  "Clock: no think over 60 seconds on a quiet move; 8+ minutes left at move 20."
+  "When they move: what does it attack?",
+  "Before I move: my checks and captures, then their checks after my move.",
+  "Clock: quiet moves under 60 s; 8+ min at move 20."
  ],
  "items": [
-  {"id": "warm", "t": "Warm-up", "mins": "10 min", "d": "The Intensive day warm-up, quickly.", "acts": [{"label": "Start the warm-up", "rt": "intensive"}], "at": "3:45"},
-  {"id": "caro", "t": "Caro-Kann Advance: 3...c5", "mins": "10 min", "d": "Yesterday's carry-over: 4.dxc5 e6 5.Be3, hold the c5 pawn, pin with Bb5, develop fast. Until you can play it without hints.", "acts": [{"label": "Drill the line", "p": "open", "a": "caro-c5"}], "at": "3:55"},
-  {"id": "games1", "t": "Rapid game 1 + short review", "mins": "about 60 min", "d": "15+10. Review: 15 min if you lose, 5 if you win. Send it to me.", "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}], "at": "4:05"},
-  {"id": "book", "t": "Is Your Move Safe?", "mins": "30 min", "d": "Redo 1-5 first (it's due), then new problems from 2-2. Count material before anything else: is a recapture owed?", "acts": [{"label": "Reader", "url": "https://claude.ai/artifact/ES4ubAvpeFCqfGqyRPzwFw"}], "at": "5:05"},
-  {"id": "games2", "t": "Rapid game 2 + short review", "mins": "about 60 min", "d": "15+10, after a fog check.", "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}], "at": "5:35"},
-  {"id": "silman", "t": "Silman Part Three + Q vs N re-test", "mins": "30 min", "d": "Part Three as a self-test: instant answers move on, anything you hesitate on gets played out. Then win queen vs knight once against the computer (watch the forks).", "at": "6:35"},
-  {"id": "games3", "t": "Game 3, if you're fresh", "mins": "about 60 min", "d": "Skip it after two losses in a row or if the checks feel like an effort.", "acts": [{"label": "Chess.com", "url": "https://www.chess.com/play/online"}], "at": "7:05"}
+  {
+   "id": "warm",
+   "t": "Warm-up",
+   "mins": "10 min",
+   "d": "Quick Intensive day warm-up to switch your eyes on.",
+   "acts": [
+    {
+     "label": "Start the warm-up",
+     "rt": "intensive"
+    }
+   ],
+   "at": "10:20"
+  },
+  {
+   "id": "g1",
+   "t": "Game 1",
+   "mins": "about 50 min",
+   "d": "15+10 (or 10+0 if you prefer). Then send it to me: I'll flag one moment, you spend 5 minutes on it, and you're done.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "10:30"
+  },
+  {
+   "id": "g2",
+   "t": "Game 2",
+   "mins": "about 50 min",
+   "d": "15+10 (or 10+0 if you prefer). Then send it to me: I'll flag one moment, you spend 5 minutes on it, and you're done.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "11:25"
+  },
+  {
+   "id": "lunch",
+   "rest": true,
+   "t": "Lunch",
+   "mins": "45 min",
+   "d": "Away from the screen.",
+   "at": "12:20"
+  },
+  {
+   "id": "g3",
+   "t": "Game 3",
+   "mins": "about 50 min",
+   "d": "15+10 (or 10+0 if you prefer). Then send it to me: I'll flag one moment, you spend 5 minutes on it, and you're done.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "1:05"
+  },
+  {
+   "id": "study",
+   "t": "Study: what the games showed",
+   "mins": "25 min",
+   "d": "I'll pick this from your morning games: one pattern, drilled. Books are optional today.",
+   "at": "2:00"
+  },
+  {
+   "id": "g4",
+   "t": "Game 4",
+   "mins": "about 50 min",
+   "d": "15+10 (or 10+0 if you prefer). Then send it to me: I'll flag one moment, you spend 5 minutes on it, and you're done.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "2:30"
+  },
+  {
+   "id": "b2",
+   "rest": true,
+   "t": "Break",
+   "mins": "15 min",
+   "d": "Walk, water, no screen.",
+   "at": "3:25"
+  },
+  {
+   "id": "g5",
+   "t": "Game 5",
+   "mins": "about 50 min",
+   "d": "15+10 (or 10+0 if you prefer). Then send it to me: I'll flag one moment, you spend 5 minutes on it, and you're done.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "3:40"
+  },
+  {
+   "id": "more",
+   "t": "More games, if you're enjoying it",
+   "mins": "open",
+   "d": "No cap while you're still checking their moves. Stop after two losses in a row, or when it stops being fun.",
+   "acts": [
+    {
+     "label": "Chess.com",
+     "url": "https://www.chess.com/play/online"
+    }
+   ],
+   "at": "Evening"
+  }
  ],
- "foot": "Fit dinner wherever it suits you. Two losses in a row ends games for today."
+ "foot": "Fog check before each game. Two losses in a row = a break and a talk before playing again."
 }
