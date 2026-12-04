@@ -48,14 +48,6 @@
    ]
   },
   {
-   "id": "lunch",
-   "rest": true,
-   "t": "Lunch",
-   "mins": "about 1 h",
-   "d": "With your roommates.",
-   "at": "12:30"
-  },
-  {
    "id": "g2",
    "t": "Game 2",
    "mins": "about 50 min",
@@ -66,6 +58,14 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
+   "at": "12:25"
+  },
+  {
+   "id": "lunch",
+   "rest": true,
+   "t": "Lunch",
+   "mins": "about 1 h",
+   "d": "With your roommates.",
    "at": "1:30"
   },
   {
@@ -79,7 +79,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "2:30"
+   "at": "2:35"
   },
   {
    "id": "b2",
@@ -87,7 +87,7 @@
    "t": "Break",
    "mins": "15 min",
    "d": "Walk, water, no screen.",
-   "at": "3:25"
+   "at": "3:30"
   },
   {
    "id": "g4",
@@ -100,7 +100,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "3:40"
+   "at": "3:45"
   },
   {
    "id": "g5",
@@ -113,7 +113,7 @@
      "url": "https://www.chess.com/play/online"
     }
    ],
-   "at": "4:40"
+   "at": "4:45"
   },
   {
    "id": "more",
